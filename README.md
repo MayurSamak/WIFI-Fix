@@ -1,9 +1,6 @@
 <div align="center">
-
 # Wi-Fi Check & Fix
-
 ### Production Edition v28.2 — Full
-
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Edition](https://img.shields.io/badge/Edition-v28.2%20Full-orange.svg)
 ![Agent](https://img.shields.io/badge/Agent-v1.3.4-cyan.svg)

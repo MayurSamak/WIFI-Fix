@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-bg-theme="cinematic" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi Check &amp; Fix — Production Edition v28</title>
+<meta name="description" content="Wi-Fi speed test, diagnosis, walk test, live monitor, dashboard, smart report and real Auto-Fix with the local agent. Browser tests work anywhere; router fixes run on your own PC.">
+<link rel="stylesheet" href="style.css?v=28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2322d3ee' d='M12 18a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-5.6-2.4a8 8 0 0 1 11.2 0l-2 2a5.2 5.2 0 0 0-7.2 0l-2-2zM2.8 12a13 13 0 0 1 18.4 0l-2 2a10.2 10.2 0 0 0-14.4 0l-2-2z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="aura" aria-hidden="true">
+  <div class="aura-orb orb-a"></div>
+  <div class="aura-orb orb-b"></div>
+  <div class="aura-orb orb-c"></div>
+</div>
+
+<header class="nav glass">
+  <a class="brand" href="#top">
+    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-5.6-2.4a8 8 0 0 1 11.2 0l-2 2a5.2 5.2 0 0 0-7.2 0l-2-2zM2.8 12a13 13 0 0 1 18.4 0l-2 2a10.2 10.2 0 0 0-14.4 0l-2-2z"/></svg>
+    <span class="brand-name">Wi-Fi Check &amp; Fix</span>
+    <span class="brand-sub">v28 · Full edition</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#test" data-nav="test">Speed Test</a>
+    <a href="#diagnose" data-nav="diagnose">Diagnose</a>
+    <a href="#walktest" data-nav="walktest">Walk Test</a>
+    <a href="#setup" data-nav="setup">Setup</a>
+    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+    <a href="#autofix" data-nav="autofix">Auto-Fix</a>
+    <a href="#monitor" data-nav="monitor">Monitor</a>
+    <a href="#report" data-nav="report">Report</a>
+  </nav>
+  <div class="nav-tools">
+    <div class="theme-picker" role="group" aria-label="Background theme">
+      <button class="theme-dot" data-theme="cinematic" title="Cinematic" aria-label="Cinematic theme"></button>
+      <button class="theme-dot" data-theme="aurora" title="Aurora" aria-label="Aurora theme"></button>
+      <button class="theme-dot" data-theme="midnight" title="Midnight" aria-label="Midnight theme"></button>
+      <button class="theme-dot" data-theme="ocean" title="Ocean" aria-label="Ocean theme"></button>
+      <button class="theme-dot" data-theme="sunset" title="Sunset" aria-label="Sunset theme"></button>
+      <button class="theme-dot" data-theme="graphite" title="Graphite" aria-label="Graphite theme"></button>
+    </div>
+    <button id="langToggle" class="btn btn-small" type="button" title="Hindi / English">हिंदी</button>
+    <button id="modeToggle" class="icon-btn" title="Toggle light / dark" aria-label="Toggle light or dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </div>
+  <div class="step-progress" aria-hidden="true">
+    <span data-step="test"></span><span data-step="diagnose"></span><span data-step="walktest"></span><span data-step="autofix"></span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero-track" id="top" data-section-theme="hero">
+  <div class="hero-sticky">
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-fallback" id="heroFallback" aria-hidden="true" hidden></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 class="hero-beats" aria-label="Your Wi-Fi is slow. We find why. And fix it.">
+        <span class="beat" data-beat="0">Your Wi-Fi is slow.</span>
+        <span class="beat" data-beat="1">We find why.</span>
+        <span class="beat" data-beat="2">And fix it.</span>
+      </h1>
+      <p class="hero-sub">Real speed test, walk test, live monitor, dashboard and smart report — plus real Auto-Fix on your own PC.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid btn-big" href="#test">Check my Wi-Fi</a>
+        <a class="btn btn-outline btn-big" href="#autofix">Go to Auto-Fix</a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span class="hero-scroll-line"></span>
+      <svg class="hero-scroll-chevron" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <button id="heroPlayOverlay" class="hero-play-overlay" hidden aria-label="Play hero video"><span class="hero-play-glyph" aria-hidden="true">▶</span> Play</button>
+    <button id="heroPlayToggle" class="hero-play-toggle" aria-label="Pause hero video">❚❚</button>
+  </div>
+</section>
+
+<section class="mode-banner glass" aria-label="How v28 works">
+  <div><strong>Browser mode — works anywhere</strong><span>Speed, diagnosis, walk test, monitor and report run right here. Nothing to install.</span></div>
+  <div><strong>Auto-Fix mode — your PC</strong><span>Router/PC fixes need the free local Agent running on your Windows PC (Dashboard below). A website alone cannot change your router — no fake claims.</span></div>
+</section>
+
+<main>
+<!-- ============ STEP 1: SPEED TEST ============ -->
+<section id="test" class="section mat-instrument" data-section-theme="test">
+  <div class="section-head">
+    <span class="step-chip">Step 1 · Check</span>
+    <h2>Speed Test</h2>
+    <p>Real measurement against Cloudflare's network — ping, download, upload, bufferbloat and stability.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card tilt">
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" class="g-stop-a"/><stop offset="100%" class="g-stop-b"/>
+            </linearGradient>
+          </defs>
+          <circle class="gauge-bg" cx="100" cy="100" r="84"/>
+          <circle class="gauge-fg" id="gaugeArc" cx="100" cy="100" r="84"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-value" id="gaugeValue">—</div>
+          <div class="gauge-unit" id="gaugeUnit">Mbps</div>
+          <div class="gauge-phase" id="gaugePhase">Ready</div>
+        </div>
+      </div>
+      <div class="test-controls">
+        <button class="btn btn-primary btn-big" id="runTest">Run speed test</button>
+        <label class="plan-input">My plan speed
+          <input type="number" id="planSpeed" min="1" max="10000" placeholder="e.g. 200"> Mbps
+        </label>
+      </div>
+      <p class="server-line" id="serverLine"></p>
+      <p class="test-error" id="testError" hidden></p>
+    </div>
+
+    <div class="card tilt">
+      <h3>Results</h3>
+      <div class="metric-grid">
+        <div class="metric"><span class="metric-label">Download</span><span class="metric-value" id="mDown">—</span></div>
+        <div class="metric"><span class="metric-label">Upload</span><span class="metric-value" id="mUp">—</span></div>
+        <div class="metric"><span class="metric-label">Ping (idle)</span><span class="metric-value" id="mPing">—</span></div>
+        <div class="metric"><span class="metric-label">Jitter</span><span class="metric-value" id="mJitter">—</span></div>
+        <div class="metric"><span class="metric-label">Packet loss (est.)</span><span class="metric-value" id="mLoss">—</span></div>
+        <div class="metric"><span class="metric-label">Of your plan</span><span class="metric-value" id="mPlan">—</span></div>
+      </div>
+      <div class="bloat-box" id="bloatBox">
+        <span class="bloat-grade" id="bloatGrade">–</span>
+        <div>
+          <strong>Bufferbloat</strong>
+          <p id="bloatText">Run a test to measure how your ping behaves under load.</p>
+        </div>
+      </div>
+      <p class="consistency" id="consistencyText"></p>
+      <p class="evidence" id="testEvidence"></p>
+      <h4>Ready for</h4>
+      <table class="ready-table" id="readyTable">
+        <thead><tr><th>Use</th><th>Verdict</th><th>Why</th></tr></thead>
+        <tbody><tr><td colspan="3" class="muted">No results yet — run the test.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 2: DIAGNOSE ============ -->
+<section id="diagnose" class="section mat-clay" data-section-theme="diagnose">
+  <div class="section-head">
+    <span class="step-chip">Step 2 · Diagnose</span>
+    <h2>Find the problem</h2>
+    <p>Answer four quick questions. Combined with your numbers, you get one plain verdict.</p>
+  </div>
+  <div class="card">
+    <div class="q-grid">
+      <div class="question" data-q="where">
+        <h4>1. Where is it slow?</h4>
+        <div class="chip-row">
+          <button class="chip" data-v="everywhere">Everywhere</button>
+          <button class="chip" data-v="one-room">One room / far corner</button>
+          <button class="chip" data-v="one-device">One device only</button>
+        </div>
+      </div>
+      <div class="question" data-q="when">
+        <h4>2. When is it slow?</h4>
+        <div class="chip-row">
+          <button class="chip" data-v="always">All the time</button>
+          <button class="chip" data-v="evening">Evenings / peak hours</button>
+          <button class="chip" data-v="drops">Random drops &amp; freezes</button>
+        </div>
+      </div>
+      <div class="question" data-q="devices">
+        <h4>3. Which devices are affected?</h4>
+        <div class="chip-row">
+          <button class="chip" data-v="all">All devices</button>
+          <button class="chip" data-v="mine">Just mine</button>
+          <button class="chip" data-v="some">Some devices</button>
+        </div>
+      </div>
+      <div class="question" data-q="near">
+        <h4>4. Standing beside the router, is it…</h4>
+        <div class="chip-row">
+          <button class="chip" data-v="fast-near">Fast beside router</button>
+          <button class="chip" data-v="slow-near">Still slow beside router</button>
+          <button class="chip" data-v="untested">Not tested yet</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="runDiagnose">Get my verdict</button>
+    <div class="verdict" id="verdict" hidden>
+      <h3 id="verdictTitle"></h3>
+      <p id="verdictText"></p>
+      <p class="verdict-next" id="verdictNext"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 3: WALK TEST ============ -->
+<section id="walktest" class="section mat-blueprint" data-section-theme="walktest">
+  <div class="section-head">
+    <span class="step-chip">Step 3 · Locate</span>
+    <h2>Walk Test</h2>
+    <p>Test each spot where you actually use Wi-Fi. The weakest spot tells us if it's placement or the line itself.</p>
+  </div>
+  <div class="card">
+    <div class="walk-add">
+      <input type="text" id="spotName" placeholder="Spot name — e.g. Beside router, My desk, Bedroom" maxlength="40">
+      <button class="btn btn-primary" id="addSpot">Test this spot</button>
+    </div>
+    <p class="muted">Stand in the spot, name it, tap test. This is a <strong>real measurement</strong>: 5 ping probes, then a live download that keeps going for at least 4 seconds while counting the actual megabytes received. Every tap measures fresh — nothing is reused or estimated, and each spot shows its raw evidence (MB, seconds, probe range).</p>
+    <div id="spotProgress" class="spot-progress" hidden></div>
+    <div id="spotList" class="spot-list">
+      <p class="muted" id="spotEmpty">No spots tested yet. Start with “Beside router” — that one decides line vs placement.</p>
+    </div>
+    <p class="walk-verdict" id="walkVerdict"></p>
+  </div>
+</section>
+
+<!-- ============ SETUP WIZARD (v23 public) ============ -->
+<section id="setup" class="section mat-control" data-section-theme="dashboard">
+  <div class="section-head">
+    <span class="step-chip" data-i18n="setupChip">First time? Start here</span>
+    <h2 data-i18n="setupTitle">Setup in 5 steps — works for everyone</h2>
+    <p data-i18n="setupIntro">Anyone can use this site. Speed test, diagnose and browser fixes work immediately. Router fixes need the free Auto-Fix Agent running on your own PC — each visitor uses their own agent and their own router. Nobody can reach anyone else's PC or router from here.</p>
+  </div>
+  <div class="card tilt">
+    <ol class="wizard" id="wizard">
+      <li data-step="download"><span class="wiz-tick" aria-hidden="true">1</span><div>
+        <strong data-i18n="s1t">Download the Agent (Windows, free)</strong>
+        <p><a class="btn btn-primary" id="downloadAgent" href="downloads/wifi-agent-v1.3.3.zip" download>⬇ Download Agent v1.3.3 (.zip, 78 KB)</a></p>
+        <p class="muted">SHA-256 checksum: <code class="mono" id="agentChecksum">83c3780daea6bc5edb7ce647a20658cf4ff723d8e4979c43555421d6d9f0f77f</code>
+        <button class="btn btn-small" id="copyChecksum" type="button">Copy checksum</button></p>
+      </div></li>
+      <li data-step="run"><span class="wiz-tick" aria-hidden="true">2</span><div>
+        <strong data-i18n="s2t">Unzip and run it</strong>
+        <p data-i18n="s2b">Unzip anywhere, double-click start-everything.bat (or run-agent.bat). Keep its window open. Python missing? The window tells you: install Python 3 from python.org, tick “Add python.exe to PATH”, run again. Port 8765 busy? Close old agent windows or restart the PC. Firewall asks? Allow on Private networks only.</p>
+        <p class="wiz-state" id="wizRunState">Waiting for the agent…</p>
+      </div></li>
+      <li data-step="allow"><span class="wiz-tick" aria-hidden="true">3</span><div>
+        <strong data-i18n="s3t">Allow this website (one time)</strong>
+        <p data-i18n="s3b">For safety, a hosted page cannot allow itself — that stops random websites using your agent. One time only: open this same site locally at http://localhost:8080 (or the agent page http://127.0.0.1:8765) → Dashboard → Allowed websites → add this address:</p>
+        <div class="origin-copy-row"><code id="wizOriginText" class="origin-text"></code>
+        <button class="btn btn-small" id="copyWizOrigin" type="button">Copy</button></div>
+        <p class="wiz-state" id="wizAllowState">Not allowed yet.</p>
+      </div></li>
+      <li data-step="login"><span class="wiz-tick" aria-hidden="true">4</span><div>
+        <strong data-i18n="s4t">Save router login in the Dashboard below</strong>
+        <p data-i18n="s4b">It goes from this page straight to the agent on your PC only — never to this website's server.</p>
+        <p class="wiz-state" id="wizLoginState">Not saved yet.</p>
+      </div></li>
+      <li data-step="scan"><span class="wiz-tick" aria-hidden="true">5</span><div>
+        <strong data-i18n="s5t">Scan &amp; fix</strong>
+        <p data-i18n="s5b">Tap Scan &amp; build plan, then run the fixes it recommends. Every fix shows before/after and can be undone.</p>
+        <p><button class="btn btn-primary btn-small" id="wizScan" type="button">Scan &amp; build plan</button>
+        <button class="btn btn-small" id="wizCheck" type="button">Check connection</button></p>
+        <p class="wiz-state" id="wizScanState"></p>
+      </div></li>
+    </ol>
+    <details class="troubleshoot"><summary data-i18n="tsTitle">Trouble? Agent not answering — check these</summary>
+      <ul>
+        <li data-i18n="ts1">Agent window closed? Run start-everything.bat again and keep it open.</li>
+        <li data-i18n="ts2">Test directly: open http://127.0.0.1:8765 in this browser — if it loads, the agent is running; then check step 3 (allow this website).</li>
+        <li data-i18n="ts3">Port 8765 busy: close old agent windows, or restart the PC.</li>
+        <li data-i18n="ts4">Python missing: install Python 3 from python.org and tick “Add python.exe to PATH”.</li>
+        <li data-i18n="ts5">Firewall/antivirus blocking: allow Python on Private networks.</li>
+        <li data-i18n="ts6">Using phone/tablet? Router fixes need the agent on a Windows PC on the same Wi-Fi; browser tests still work here.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD: AGENT CONNECTION ============ -->
+<section id="dashboard" class="section mat-control" data-section-theme="dashboard">
+  <div class="section-head">
+    <span class="step-chip">Agent connection</span>
+    <h2>Dashboard</h2>
+    <p>All in one site: agent status, allowed websites, router login and Auto-Fix are all here — no other website to open. This page talks directly to the Auto-Fix Agent on this PC; your router password goes only from this page to the agent on this PC, never to Netlify or any server.</p>
+  </div>
+
+  <div class="card tilt connection-panel">
+    <h3>Agent connection</h3>
+    <p class="agent-status" id="dashConnState">Checking the agent…</p>
+    <div class="dash-status-grid">
+      <div class="dash-stat"><span class="dash-label">Agent version</span><span class="dash-value" id="dashAgentVersion">—</span></div>
+      <div class="dash-stat"><span class="dash-label">Gateway</span><span class="dash-value" id="dashGateway">—</span></div>
+      <div class="dash-stat"><span class="dash-label">Router login saved</span><span class="dash-value" id="dashRouterLogin">—</span></div>
+      <div class="dash-stat"><span class="dash-label">Router family</span><span class="dash-value" id="dashRouterFamily">—</span></div>
+      <div class="dash-stat"><span class="dash-label">PC DNS</span><span class="dash-value" id="dashPcDns">—</span></div>
+      <div class="dash-stat"><span class="dash-label">This website address</span><span class="dash-value mono" id="dashThisOrigin">—</span></div>
+    </div>
+
+    <div class="router-login-box" id="routerLoginBox">
+      <h4 class="dash-subhead">Router login — save here, in this site</h4>
+      <p class="muted">Enter your router admin username/password and tap <strong>Save on this PC</strong>. It is sent directly from this page to the agent on this PC (<code>127.0.0.1</code>) only — never to Netlify, never stored in this browser. The agent sends it only to your router when you run a fix.</p>
+      <p class="dash-note" id="routerLoginState">Checking…</p>
+      <form id="routerLoginForm" autocomplete="off">
+        <label class="dash-label" for="routerUsername">Router admin username</label>
+        <input type="text" id="routerUsername" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. admin" maxlength="64">
+        <label class="dash-label" for="routerPassword">Router admin password</label>
+        <div class="origin-add-row">
+          <input type="password" id="routerPassword" autocomplete="new-password" placeholder="Router password" maxlength="128">
+          <button type="button" class="btn btn-small" id="toggleRouterPassword" aria-label="Show or hide password">Show</button>
+        </div>
+        <div class="connection-actions">
+          <button type="submit" class="btn btn-primary" id="saveRouterLogin">Save on this PC</button>
+          <button type="button" class="btn btn-small" id="routerLoginScan">Scan &amp; build plan</button>
+        </div>
+      </form>
+      <p class="dash-note" id="routerLoginStatus"></p>
+    </div>
+
+    <div class="agent-guide" id="dashStartCard" hidden>
+      <strong>The agent is not answering yet.</strong>
+      <ol>
+        <li>Start the agent: double-click <code>start-everything.bat</code> (or <code>run-agent.bat</code> as administrator).</li>
+        <li>Wait for its window to say it is ready, then tap <strong>Check connection</strong>.</li>
+      </ol>
+      <button class="btn btn-primary btn-small" id="dashCheckConnection">Check connection</button>
+    </div>
+
+    <div class="agent-guide" id="dashOriginCard" hidden>
+      <strong>This website address is not allowed yet.</strong>
+      <p>One-time safety step: a hosted page cannot allow itself (that is what keeps other websites out). Open this same site locally at <code>http://localhost:8080</code> → <strong>Dashboard → Allowed websites</strong> below → add this address:</p>
+      <div class="origin-copy-row">
+        <code id="dashOriginText" class="origin-text"></code>
+        <button class="btn btn-small" id="copyDashOrigin">Copy</button>
+      </div>
+      <p class="muted">Then come back here — the connection unlocks by itself within a few seconds, and everything (router login, scan, fixes) works in this one site.</p>
+    </div>
+
+    <h4 class="dash-subhead">Allowed websites</h4>
+    <p class="muted">Websites you added may ask the agent to run fixes. Remove any of them any time — removing one does not affect the others.</p>
+    <div id="dashOrigins" class="dash-origins"><p class="muted">The list appears here once the agent answers.</p></div>
+    <div id="dashManageOrigins" hidden>
+      <label class="dash-label" for="addOriginInput">Add a website address</label>
+      <div class="origin-add-row">
+        <input type="text" id="addOriginInput" placeholder="e.g. https://your-site.netlify.app" maxlength="120">
+        <button class="btn btn-primary" id="addOriginBtn">Add website</button>
+      </div>
+      <p class="muted">Use this to allow your hosted copy of this site. Adding works from this site opened locally (http://localhost:8080) — a hosted page cannot add itself, for safety.</p>
+    </div>
+    <p class="dash-note" id="dashOriginStatus"></p>
+    <div class="connection-actions">
+      <button class="btn btn-small" id="refreshOrigins">Refresh</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ STEP 4: AUTO-FIX ============ -->
+<section id="autofix" class="section mat-block" data-section-theme="autofix">
+  <div class="section-head">
+    <span class="step-chip">Step 4 · Fix</span>
+    <h2>Auto-Fix</h2>
+    <p>Browser fixes run right here. Router fixes run through your local Auto-Fix Agent — your router password never leaves your PC.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card tilt">
+      <h3>Browser fixes</h3>
+      <div class="fix-item">
+        <div>
+          <strong>Find the fastest DNS</strong>
+          <p>Races Cloudflare, Google and AdGuard resolvers from your connection, then tells you exactly what to set.</p>
+        </div>
+        <button class="btn" id="dnsRaceBtn">Race DNS</button>
+      </div>
+      <div id="dnsRaceResult" class="fix-result"></div>
+      <div class="fix-item">
+        <div>
+          <strong>Stability check</strong>
+          <p>Twenty quick latency probes — jitter and drops show up here.</p>
+        </div>
+        <button class="btn" id="stabilityBtn">Check stability</button>
+      </div>
+      <div id="stabilityResult" class="fix-result"></div>
+      <div class="fix-item">
+        <div>
+          <strong>Before / after re-test</strong>
+          <p>Records your speed now, so any fix can be proven with a re-test.</p>
+        </div>
+        <button class="btn" id="retestBtn">Record &amp; re-test</button>
+      </div>
+      <div id="retestResult" class="fix-result"></div>
+    </div>
+
+    <div class="card tilt">
+      <h3>Router fixes — Auto-Fix Agent</h3>
+      <p class="muted">Router fixes run through the Auto-Fix Agent on this PC, and this page connects to it directly — nothing to set up here. Start the agent (<code>start-everything.bat</code> or <code>run-agent.bat</code>) and the fixes below unlock by themselves.</p>
+      <p class="agent-status" id="agentStatus">Checking the agent…</p>
+      <p class="origin-state" id="agentOriginState">Allowed websites: checking… <a href="#dashboard">See the Dashboard →</a></p>
+      <div class="agent-guide" id="agentStartCard">
+        <strong>The agent is not answering yet.</strong>
+        <ol>
+          <li>Start the agent: double-click <code>start-everything.bat</code> (or <code>run-agent.bat</code> as administrator).</li>
+          <li>Wait for its window to say it is ready, then tap <strong>Check connection</strong> — Auto-Fix unlocks by itself.</li>
+        </ol>
+        <button class="btn btn-primary btn-small" id="afCheckConnection">Check connection</button>
+      </div>
+      <div class="agent-guide" id="agentOriginCard" hidden>
+        <strong>This website address is not allowed yet.</strong>
+        <p>One-time safety step: open this same site locally at <code>http://localhost:8080</code> → <strong>Dashboard → Allowed websites</strong> → add this address:</p>
+        <div class="origin-copy-row">
+          <code id="afOriginText" class="origin-text"></code>
+          <button class="btn btn-small" id="copyAfOrigin">Copy</button>
+        </div>
+        <p class="muted">Then come back here — Auto-Fix unlocks by itself within a few seconds.</p>
+      </div>
+      <div class="login-guide" id="loginGuide" hidden>
+        <strong>Router login not saved yet — router fixes are locked.</strong>
+        <p>Save it right here in this site: <strong>Dashboard → Router login</strong> above. The locks clear automatically after saving, then tap <strong>Scan &amp; build plan</strong>.</p>
+        <div class="login-guide-actions">
+          <a class="btn btn-primary btn-small" href="#dashboard">Go to Router login ↑</a>
+          <button class="btn btn-small" id="loginRecheck">I've saved it — recheck</button>
+        </div>
+        <p class="muted">PC-side fixes (PC DNS, stability check) and the guided physical restart work without the router login.</p>
+      </div>
+      <div class="agent-actions">
+        <button class="btn btn-small" id="agentCheck">Check agent connection</button>
+        <button class="btn btn-small" id="agentScan">Scan &amp; build plan</button>
+        <button class="btn btn-small" id="agentSpeed">Agent speed test</button>
+        <button class="btn btn-small" id="agentDns">Compare DNS</button>
+        <button class="btn btn-small" id="agentUndo">Undo last fix</button>
+        <button class="btn btn-small" id="agentLogBtn">Activity log</button>
+      </div>
+      <div id="agentResult" class="fix-result"></div>
+      <div id="agentPlan" class="agent-plan"></div>
+      <div id="restartPanel" class="restart-panel" hidden>
+        <h4>Router restart</h4>
+        <p id="restartStage">Working…</p>
+        <div class="countdown" id="restartCountdown" hidden></div>
+        <div class="progress-bar"><span id="restartBar"></span></div>
+      </div>
+      <pre id="agentLog" class="agent-log" hidden></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONITOR ============ -->
+<section id="monitor" class="section mat-terminal" data-section-theme="monitor">
+  <div class="section-head">
+    <span class="step-chip">Advanced</span>
+    <h2>Live Monitor</h2>
+    <p>Watches your latency every 2 seconds. Red dots are spikes. Runs up to 5 minutes per session here.</p>
+  </div>
+  <div class="card">
+    <div class="monitor-controls">
+      <button class="btn btn-primary" id="monitorStart">Start monitor</button>
+      <button class="btn btn-ghost" id="monitorStop" disabled>Stop</button>
+      <span class="monitor-now" id="monitorNow">— ms</span>
+    </div>
+    <canvas id="monitorCanvas" width="960" height="260"></canvas>
+    <p class="monitor-summary" id="monitorSummary">No session yet.</p>
+  </div>
+</section>
+
+
+<!-- ============ PRIVACY (v23 public) ============ -->
+<section id="privacy" class="section mat-paper" data-section-theme="report">
+  <div class="section-head"><span class="step-chip" data-i18n="privChip">Safety &amp; privacy</span>
+  <h2 data-i18n="privTitle">Your password and router stay yours</h2></div>
+  <div class="card tilt"><ul class="privacy-list">
+    <li data-i18n="p1">Router password: typed here, sent only to the agent on your own PC (127.0.0.1), stored there, sent only to your router. It never goes to Netlify or any server, and is not kept in this browser.</li>
+    <li data-i18n="p2">Gateway numbers like 192.168.0.1 are private home addresses used by lakhs of homes — not your public IP, and only you see yours.</li>
+    <li data-i18n="p3">Every visitor talks only to their own PC's agent. Another user opening this site sees their own agent (or “not answering”) — never yours.</li>
+    <li data-i18n="p4">Exact-address allowlist: only website addresses you added may ask your agent to run fixes. Every other website is refused (403).</li>
+    <li data-i18n="p5">No account, no tracking of your fixes; history/report data stays in your browser on this device.</li>
+  </ul></div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section id="report" class="section mat-paper" data-section-theme="report">
+  <div class="section-head">
+    <span class="step-chip">Report</span>
+    <h2>Smart Report</h2>
+    <p>Your history, baseline, and a provider complaint built only from recorded facts.</p>
+  </div>
+  <div class="grid grid-2">
+    <div class="card tilt">
+      <h3>History</h3>
+      <canvas id="trendCanvas" width="520" height="180"></canvas>
+      <div id="historyList" class="history-list"><p class="muted">No runs recorded yet.</p></div>
+      <div class="report-actions">
+        <button class="btn btn-small" id="setBaseline">Set latest as baseline</button>
+        <button class="btn btn-small" id="copyReport">Copy report as text</button>
+        <button class="btn btn-small" id="printReport">Print report</button>
+      </div>
+      <p class="baseline-line" id="baselineLine"></p>
+    </div>
+    <div class="card tilt">
+      <h3>Provider complaint</h3>
+      <p class="muted">Generated only from numbers and steps actually recorded on this page. Review before sending — you send it, not this page.</p>
+      <button class="btn" id="genComplaint">Generate complaint</button>
+      <textarea id="complaintText" rows="12" readonly placeholder="Your complaint text will appear here after a speed test."></textarea>
+      <button class="btn btn-small" id="copyComplaint">Copy complaint</button>
+    </div>
+  </div>
+
+  <div class="card report-print" id="printArea">
+    <h3>Wi-Fi report</h3>
+    <div id="reportBody"><p class="muted">Run a speed test and the report fills itself in.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>Wi-Fi Check &amp; Fix — runs locally on your PC. Your router password stays in the local agent; this page never sees it.</p>
+  <p class="footer-stamp">Production Edition v28 · Full edition · Monitor · Dashboard · Report · Auto-Fix</p>
+</footer>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="app.js?v=28"></script>
+</body>
+</html>

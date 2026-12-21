@@ -1,10 +1,10 @@
-# Wi-Fi Check & Fix — Production Edition v28 (Full)
+# Wi-Fi Check & Fix — Production Edition v28.2 (Full)
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Edition](https://img.shields.io/badge/Edition-v28%20Full-orange.svg)
+![Edition](https://img.shields.io/badge/Edition-v28.2%20Full-orange.svg)
 ![Agent](https://img.shields.io/badge/Agent-v1.3.3-cyan.svg)
 
-**v28 = v27 furnished production style + everything from the old full edition:**
+**v28.2:** output popups moved to top-centre (clear of the Powered by Netlify badge at bottom-right); browser fixes clearly need no PC start. **v28 = v27 furnished production style + everything from the old full edition:**
 live **Monitor**, agent **Dashboard**, smart **Report**, walk test, diagnosis,
 DNS race, guided fixes and real **Auto-Fix** through the local agent.
 

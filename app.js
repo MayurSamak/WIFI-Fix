@@ -964,6 +964,7 @@ function recordFix(id, note) {
    bug) and turned into the next concrete step — never a raw fetch
    error. */
 const AGENT = "http://127.0.0.1:8765";
+const AGENT_BASES = [AGENT, "http://localhost:8765"];
 /* One-time cleanup: older versions stored a token in this browser.
    Direct mode needs none, so drop any leftover value. */
 try { localStorage.removeItem("wifiLocal.agentToken"); } catch (e) {}
@@ -989,14 +990,22 @@ async function agentFetch(path, opts) {
   const headers = Object.assign({}, opts.headers || {});
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), opts.timeout || 20000);
-  let res;
-  try {
-    res = await fetch(AGENT + path, { method: opts.method || "GET", headers, body: opts.body, signal: ctrl.signal, cache: "no-store" });
-  } catch (e) {
+  let res, lastErr = null;
+  for (const base of AGENT_BASES) {
+    try {
+      const fo = { method: opts.method || "GET", headers, body: opts.body, signal: ctrl.signal, cache: "no-store" };
+      try { fo.targetAddressSpace = "loopback"; } catch (e) {}
+      res = await fetch(base + path, fo);
+      lastErr = null; break;
+    } catch (e) { lastErr = e; if (e && e.name === "AbortError") break; }
+  }
+  clearTimeout(timer);
+  if (!res) {
+    const e = lastErr;
     if (e && e.name === "AbortError") throw agentError("timeout", "the agent did not answer in time");
     if (isCodeError(e)) throw agentError("code", e.message);
     throw agentError("unreachable", "the agent could not be reached at 127.0.0.1:8765");
-  } finally { clearTimeout(timer); }
+  }
   const text = await res.text();
   let data = null; try { data = JSON.parse(text); } catch (e) {}
   if (res.status === 403 && data && data.error === "origin_forbidden") {
@@ -1016,7 +1025,7 @@ function agentErrorText(e) {
   const kind = e && e.agentKind;
   const code = e && e.agentCode;
   if (code === "origin_forbidden" || kind === "forbidden") return "This website address is not allowed yet. One-time: open this same site at http://localhost:8080 → Dashboard → Allowed websites → add " + location.origin + " — then this page unlocks by itself.";
-  if (kind === "unreachable") return "Agent not reachable — start start-everything.bat (or run-agent.bat), wait for its window to say it is ready, then tap “Check connection”.";
+  if (kind === "unreachable") return "Browser mode is working. For router Auto-Fix, start start-everything.bat on this PC — this page connects automatically, no setup needed.";
   if (kind === "timeout") return "Agent is busy or slow — it did not answer in time. Wait a few seconds and try again; a scan or restart already running can take a minute.";
   if (kind === "code") return "This page hit a code bug (" + e.message + ") — your agent and connection were not judged. Reload the page and try again.";
   if (kind === "http") return "The agent answered with a problem: " + e.message;
@@ -1059,8 +1068,8 @@ function renderAgentState() {
     " · router family " + (s.router_family || "unknown") +
     " · PC DNS " + pcDnsText(s) : "";
   if (!agentReachable) {
-    if (conn) { conn.textContent = "✗ The agent is not answering. Start it on this PC, then tap Check connection."; conn.style.color = "var(--bad)"; }
-    if (status) { status.textContent = "✗ Agent not reachable — start start-everything.bat, then tap Check connection."; status.style.color = "var(--bad)"; }
+    if (conn) { conn.textContent = "● Browser mode working — no PC start needed. Optional router Auto-Fix agent is off; start start-everything.bat and this page connects automatically."; conn.style.color = "var(--muted, inherit)"; }
+    if (status) { status.textContent = "● Browser mode working — no PC start needed. Optional router Auto-Fix agent is off; start start-everything.bat and this page connects automatically."; status.style.color = "var(--muted, inherit)"; }
     if (originState) originState.innerHTML = "Allowed websites: unknown until the agent answers. <a href=\"#dashboard\">See the Dashboard →</a>";
   } else if (!agentAllowed) {
     if (conn) { conn.textContent = "⚠ " + base + " · This website address is not allowed yet — add it once from the local copy of this site (steps below)."; conn.style.color = "var(--warn, var(--accent))"; }
@@ -1130,7 +1139,7 @@ async function manualCheck(btn) {
     const s = await checkAgentConnection();
     if (agentReady()) toast("Agent connected — Auto-Fix is unlocked", "good");
     else if (agentReachable) toast("Agent is running — this website address still needs adding once from the local copy of this site", "info");
-    else toast("Agent not reachable — start start-everything.bat, then check again", "bad");
+    else toast("Browser mode working — browser fixes need no PC start. Router Auto-Fix is optional (start start-everything.bat and it connects automatically)", "info");
   } finally { if (btn) { btn.disabled = false; btn.textContent = label; } }
 }
 $("#agentCheck").addEventListener("click", e => manualCheck(e.currentTarget));
@@ -1151,7 +1160,7 @@ $("#copyAfOrigin").addEventListener("click", copyThisOrigin);
 function renderOrigins() {
   const list = $("#dashOrigins");
   if (!list) return;
-  if (!agentReachable) { list.innerHTML = "<p class=\"muted\">Agent unreachable — start start-everything.bat, then tap Refresh.</p>"; return; }
+  if (!agentReachable) { list.innerHTML = "<p class=\"muted\">Agent is off — browser mode is working. Start start-everything.bat and this fills in automatically.</p>"; return; }
   if (!originsData) { list.innerHTML = "<p class=\"muted\">Loading your added websites…</p>"; return; }
   /* Built-in addresses work internally and are not shown to the
      user (MAYUR, v22) — only websites he added, each removable. */
@@ -1276,7 +1285,7 @@ function renderLoginGuidance() {
   const state = $("#routerLoginState"), saveBtn = $("#saveRouterLogin");
   const userIn = $("#routerUsername"), passIn = $("#routerPassword");
   if (state) {
-    if (!agentReachable) state.textContent = "Agent not answering — start start-everything.bat, then saving unlocks here.";
+    if (!agentReachable) state.textContent = "Agent is off — start start-everything.bat and saving unlocks here automatically.";
     else if (!agentAllowed) state.textContent = "This website address is not allowed yet — add it once from the local copy of this site (steps below), then saving unlocks here.";
     else if (credentialsSaved) state.textContent = "✓ Router login is saved on this PC. Enter a new one below only if it changed.";
     else state.textContent = "Router login not saved yet — enter it below to unlock router fixes.";

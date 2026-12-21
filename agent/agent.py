@@ -61,7 +61,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "1.3.3"
+VERSION = "1.3.4"
 
 # Router HTTP timeout discipline: no single request may hang the agent,
 # and the DNS probe/fix get a total budget so a slow ISP ONT admin UI
@@ -4602,6 +4602,8 @@ _WEBSITE_ORIGINS = frozenset((
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://muse.ai",
+    "https://mayursamak.github.io",
+    "https://wifi-fix-dns.netlify.app",
 ))
 _BUILTIN_WEBSITE_ORIGINS = _WEBSITE_ORIGINS
 _WEBSITE_GENERATE_LIMIT = 5          # generations per minute per origin
